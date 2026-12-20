@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: handbeat
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    # 작업 상태를 메모리에 두므로 worker는 반드시 1개
+    startCommand: gunicorn app:app --workers 1 --threads 4 --timeout 300 --bind 0.0.0.0:$PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"

@@ -37,6 +37,10 @@ ID_RE = re.compile(r"[A-Za-z0-9_-]{1,40}")
 DOWNLOADS = {"hit_coordinates_raw.csv", "hit_coordinates_final.csv", "hit_scatter.png", "stats.json"}
 
 app = Flask(__name__)
+
+# 서버가 시작될 때 이전 실행에서 중단된 작업을 정리한다 (gunicorn으로 띄워도 실행되도록 여기서 한다).
+shutil.rmtree(JOBS_DIR, ignore_errors=True)
+DATA.mkdir(exist_ok=True)
 app.config["MAX_CONTENT_LENGTH"] = 4 * 1024 ** 3  # 4GB
 
 # 영상 분석은 무겁고 pyplot은 스레드 안전하지 않으므로 한 번에 하나씩 처리한다.
@@ -307,6 +311,4 @@ def all_hits_csv():
 
 
 if __name__ == "__main__":
-    shutil.rmtree(JOBS_DIR, ignore_errors=True)  # 이전 실행에서 중단된 작업 정리
-    DATA.mkdir(exist_ok=True)
     app.run(host="127.0.0.1", port=5000, threaded=True)

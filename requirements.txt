@@ -6,3 +6,4 @@ numpy
 pandas
 scipy
 imageio-ffmpeg
+gunicorn
