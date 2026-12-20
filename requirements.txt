@@ -1,0 +1,8 @@
+flask
+opencv-python-headless
+librosa
+matplotlib
+numpy
+pandas
+scipy
+imageio-ffmpeg
